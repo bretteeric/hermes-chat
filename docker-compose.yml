@@ -1,0 +1,25 @@
+services:
+  hermes-chat:
+    build: .
+    image: hermes-chat:latest
+    container_name: hermes-chat
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # 容器內的 127.0.0.1 是容器自己，Hermes 在 host 上，要走 host.docker.internal。
+      HERMES_URL: ${HERMES_URL:-http://host.docker.internal:8642/v1}
+      DB_PATH: /app/data/hermes_chat.db
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

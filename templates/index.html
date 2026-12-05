@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ app_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="對話清單">
+      <div class="sidebar-head">
+        <div class="brand"><span class="brand-moon">🌙</span><span class="brand-name">{{ app_title }}</span></div>
+        <button type="button" class="btn ghost small" id="new-chat">＋ 新對話</button>
+      </div>
+      <nav class="conv-list" id="conv-list"></nav>
+      <div class="sidebar-foot">
+        <span class="hint">由 Hermes Agent 驅動</span>
+        <form method="post" action="{{ url_for('chat.logout') }}">
+          <button type="submit" class="btn ghost small">登出</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-head">
+        <button type="button" class="btn ghost icon mobile-only" id="toggle-sidebar" aria-label="開啟對話清單">☰</button>
+        <h1 id="chat-title">新對話</h1>
+        <span class="status-dot" id="status" title="就緒"></span>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite">
+        <div class="empty" id="empty-state">
+          <p class="empty-title">開始對話</p>
+          <p class="empty-sub">訊息會即時串流顯示；需要動用工具時，上方會出現執行進度。</p>
+        </div>
+      </section>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" maxlength="20000"
+                  placeholder="輸入訊息…（Enter 送出、Shift+Enter 換行）"></textarea>
+        <div class="composer-actions">
+          <button type="button" class="btn danger hidden" id="stop">■ 停止</button>
+          <button type="submit" class="btn primary" id="send">送出</button>
+        </div>
+      </form>
+      <p class="composer-hint">回應由 AI 產生，請自行核對重要資訊。單一密碼登入，請勿公開分享網址。</p>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/marked.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/purify.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

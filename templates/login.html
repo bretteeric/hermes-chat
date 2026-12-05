@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>登入｜{{ app_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-brand">🌙</div>
+    <h1>{{ app_title }}</h1>
+    <p class="login-sub">請輸入密碼後繼續</p>
+
+    {% if error %}
+      <p class="login-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('chat.login_post') }}" autocomplete="off">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      <label class="field">
+        <span>密碼</span>
+        <input type="password" name="password" required autofocus
+               autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <button type="submit" class="btn primary wide">登入</button>
+    </form>
+
+    <p class="login-note">此站以伺服器端金鑰代理 Hermes API，金鑰不會傳到瀏覽器。</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 憑證
+.env
+.env.*
+!.env.example
+
+# 資料庫
+*.db
+*.db-wal
+*.db-shm
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 其他
+.DS_Store
+*.log
